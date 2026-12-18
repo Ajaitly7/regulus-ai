@@ -7,7 +7,8 @@
     "build": "prisma generate && next build",
     "start": "next start",
     "lint": "eslint",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "test": "TZ=America/New_York node --experimental-strip-types --test src/lib/__tests__/formatDate.test.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.104.1",
