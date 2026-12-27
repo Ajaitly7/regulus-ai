@@ -1,5 +1,6 @@
 import { prisma } from "./prisma";
 import { embedText } from "./embeddings";
+import { parseConfidence } from "./confidence";
 import Anthropic from "@anthropic-ai/sdk";
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
@@ -101,13 +102,7 @@ Provide a structured answer with:
 
   const answer = response.content[0].type === "text" ? response.content[0].text : "";
 
-  const confidenceMatch = answer.match(/confidence[:\s]+(high|medium|low)/i);
-  const confidence =
-    confidenceMatch?.[1]?.toLowerCase() === "high"
-      ? 0.9
-      : confidenceMatch?.[1]?.toLowerCase() === "medium"
-      ? 0.65
-      : 0.4;
+  const confidence = parseConfidence(answer);
 
   await prisma.queryLog.create({
     data: { query, answer, sourceDocs: docIds, confidence },
